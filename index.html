@@ -2,1201 +2,1371 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff7fa">
-<title>Cherryelle — Community</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --bg: #fff8fa;
-  --pink: #e99bb9;
-  --pink-dark: #c87598;
-  --light: #f9e7ee;
-  --text: #543b49;
-  --muted: #957d89;
-  --border: #f1dce5;
-  --white: #ffffff;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  height: 100dvh;
-  overflow: hidden;
-}
-
-button, a {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.app {
-  height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 90% 10%, #f8e5ed 0, transparent 30%),
-    var(--bg);
-}
-
-/* HEADER */
-
-header {
-  height: 76px;
-  min-height: 76px;
-  padding: 0 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  background: #fffafcdd;
-  backdrop-filter: blur(20px);
-  z-index: 20;
-}
-
-.logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  font-weight: 700;
-  color: var(--pink-dark);
-  letter-spacing: -1px;
-}
-
-.logo span {
-  color: var(--text);
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.nav button {
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  padding: 11px 13px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 700;
-  transition: .2s;
-}
-
-.nav button:hover,
-.nav button.active {
-  background: var(--light);
-  color: var(--pink-dark);
-}
-
-.nav .join {
-  background: var(--pink);
-  color: white;
-  padding: 12px 17px;
-  border-radius: 25px;
-  margin-left: 8px;
-}
-
-.nav .join:hover {
-  background: var(--pink-dark);
-  color: white;
-}
-
-.mobile-menu {
-  display: none;
-  background: var(--light);
-  border: none;
-  color: var(--pink-dark);
-  font-size: 21px;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-}
-
-/* MAIN */
-
-main {
-  flex: 1;
-  min-height: 0;
-  position: relative;
-  overflow: hidden;
-}
-
-.page {
-  position: absolute;
-  inset: 0;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 35px 6%;
-  overflow: hidden;
-  animation: appear .35s ease;
-}
-
-.page.active {
-  display: flex;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(9px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.content {
-  width: 100%;
-  max-width: 1100px;
-  max-height: 100%;
-}
-
-.label {
-  display: inline-block;
-  color: var(--pink-dark);
-  background: var(--light);
-  padding: 8px 13px;
-  border-radius: 25px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  margin-bottom: 19px;
-}
-
-h1, h2 {
-  font-family: 'Playfair Display', serif;
-}
-
-h1 {
-  font-size: clamp(48px, 7vw, 86px);
-  line-height: 1.05;
-  letter-spacing: -2px;
-}
-
-h1 span {
-  color: var(--pink);
-}
-
-h2 {
-  font-size: clamp(32px, 4vw, 49px);
-  margin-bottom: 15px;
-}
-
-.description {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-  max-width: 570px;
-  margin-top: 18px;
-}
-
-.primary {
-  background: var(--pink);
-  color: white;
-  border: 0;
-  padding: 15px 23px;
-  border-radius: 30px;
-  font-weight: 700;
-  font-size: 13px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: .25s;
-}
-
-.primary:hover {
-  background: var(--pink-dark);
-  transform: translateY(-3px);
-}
-
-.secondary {
-  background: white;
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 15px 23px;
-  border-radius: 30px;
-  font-weight: 700;
-  font-size: 13px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* HOME */
-
-.home-layout {
-  display: grid;
-  grid-template-columns: 1.3fr .7fr;
-  align-items: center;
-  gap: 30px;
-}
-
-.home-text {
-  position: relative;
-  z-index: 2;
-}
-
-.home-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.home-art {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-}
-
-.cherry-circle {
-  width: min(340px, 30vw);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #f8dce8, #f2bfd2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: clamp(100px, 15vw, 180px);
-  box-shadow: 0 25px 80px #e99bb933;
-  transform: rotate(-8deg);
-}
-
-.home-date {
-  margin-top: 30px;
-  font-size: 12px;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  background: #d78bab;
-  border-radius: 50%;
-}
-
-/* SECTION HEAD */
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.section-heading .description {
-  margin: 0 auto;
-}
-
-/* ABOUT */
-
-.about-grid {
-  display: grid;
-  grid-template-columns: .85fr 1.15fr;
-  align-items: center;
-  gap: 45px;
-}
-
-.about-art {
-  background: linear-gradient(145deg, #f9dfe9, #f3c4d6);
-  border-radius: 28px;
-  height: 340px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 130px;
-  position: relative;
-}
-
-.about-art::after {
-  content: 'CHERRYELLE';
-  position: absolute;
-  bottom: 22px;
-  color: #ae7790;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 5px;
-}
-
-.about-copy p {
-  font-size: 13px;
-  line-height: 2;
-  color: var(--muted);
-  margin-top: 13px;
-}
-
-/* CARDS */
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-
-.card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 22px;
-  transition: .25s;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 35px #d69ab51a;
-}
-
-.card-icon {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  background: var(--light);
-  border-radius: 13px;
-  font-size: 21px;
-  margin-bottom: 15px;
-}
-
-.card h3 {
-  font-size: 14px;
-  margin-bottom: 8px;
-}
-
-.card p {
-  font-size: 11px;
-  color: var(--muted);
-  line-height: 1.8;
-}
-
-/* EVENTS */
-
-.events-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  max-width: 800px;
-  margin: auto;
-}
-
-.event-card {
-  display: flex;
-  align-items: center;
-  gap: 17px;
-  background: white;
-  border: 1px solid var(--border);
-  padding: 23px;
-  border-radius: 19px;
-}
-
-.event-icon {
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  background: var(--light);
-  border-radius: 15px;
-  font-size: 23px;
-}
-
-.event-card h3 {
-  font-size: 14px;
-  margin-bottom: 6px;
-}
-
-.event-card p {
-  font-size: 11px;
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-/* RULES */
-
-.rules-panel {
-  background: linear-gradient(135deg, #f9e5ed, #fff0f5);
-  border: 1px solid #f1d7e2;
-  border-radius: 28px;
-  padding: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  max-width: 850px;
-  margin: auto;
-}
-
-.rules-panel p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
-  max-width: 550px;
-}
-
-.rules-art {
-  font-size: 80px;
-}
-
-/* COUNTDOWN */
-
-.launch-panel {
-  text-align: center;
-}
-
-.launch-panel h2 {
-  font-size: clamp(40px, 6vw, 65px);
-}
-
-.launch-panel .description {
-  margin: 0 auto;
-}
-
-.countdown {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin: 35px 0;
-}
-
-.time {
-  min-width: 95px;
-  padding: 18px 12px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 19px;
-}
-
-.time strong {
-  display: block;
-  font-size: 30px;
-  color: var(--pink-dark);
-}
-
-.time span {
-  font-size: 9px;
-  color: var(--muted);
-  letter-spacing: 1.5px;
-}
-
-/* SOCIALS */
-
-.social-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  max-width: 900px;
-  margin: auto;
-}
-
-.social {
-  padding: 25px 12px;
-  text-align: center;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 19px;
-  transition: .25s;
-}
-
-.social:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px #d69ab522;
-}
-
-.social-icon {
-  font-size: 30px;
-  margin-bottom: 12px;
-}
-
-.social h3 {
-  font-size: 14px;
-}
-
-.social p {
-  font-size: 10px;
-  color: var(--muted);
-  margin-top: 6px;
-}
-
-/* FOOTER */
-
-footer {
-  height: 48px;
-  min-height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--muted);
-  font-size: 10px;
-  border-top: 1px solid var(--border);
-  background: #fffafc;
-}
-
-/* MOBILE */
-
-@media(max-width: 850px) {
-  header {
-    padding: 0 5%;
-  }
-
-  .mobile-menu {
-    display: block;
-  }
-
-  .nav {
-    display: none;
-    position: absolute;
-    top: 75px;
-    left: 0;
-    right: 0;
-    padding: 15px;
-    background: #fffafc;
-    border-bottom: 1px solid var(--border);
-    grid-template-columns: repeat(3, 1fr);
-    gap: 7px;
-  }
-
-  .nav.open {
-    display: grid;
-  }
-
-  .nav button {
-    padding: 12px 5px;
-    font-size: 11px;
-  }
-
-  .nav .join {
-    margin: 0;
-    grid-column: span 3;
-  }
-
-  .page {
-    padding: 25px 5%;
-  }
-
-  .home-layout {
-    grid-template-columns: 1fr .55fr;
-    gap: 10px;
-  }
-
-  .cherry-circle {
-    width: 100%;
-    font-size: 90px;
-  }
-
-  .about-grid {
-    gap: 25px;
-  }
-
-  .about-art {
-    height: 270px;
-    font-size: 100px;
-  }
-
-  .cards {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .card {
-    padding: 16px;
-  }
-}
-
-@media(max-width: 560px) {
-  header {
-    height: 65px;
-    min-height: 65px;
-  }
-
-  .logo {
-    font-size: 24px;
-  }
-
-  .nav {
-    top: 64px;
-  }
-
-  footer {
-    height: 35px;
-    min-height: 35px;
-    font-size: 9px;
-  }
-
-  .page {
-    padding: 18px 5%;
-  }
-
-  h1 {
-    font-size: clamp(42px, 12vw, 60px);
-  }
-
-  h2 {
-    font-size: 31px;
-  }
-
-  .home-layout {
-    display: flex;
-  }
-
-  .home-art {
-    display: none;
-  }
-
-  .description {
-    font-size: 12px;
-  }
-
-  .home-buttons {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .home-buttons a {
-    width: 100%;
-  }
-
-  .about-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .about-art {
-    display: none;
-  }
-
-  .about-copy p {
-    font-size: 12px;
-    line-height: 1.75;
-  }
-
-  .cards {
-    gap: 9px;
-  }
-
-  .card {
-    padding: 12px;
-  }
-
-  .card-icon {
-    width: 34px;
-    height: 34px;
-    font-size: 17px;
-    margin-bottom: 9px;
-  }
-
-  .card h3 {
-    font-size: 12px;
-  }
-
-  .card p {
-    font-size: 10px;
-    line-height: 1.55;
-  }
-
-  .events-grid {
-    gap: 9px;
-  }
-
-  .event-card {
-    padding: 13px;
-    gap: 10px;
-  }
-
-  .event-icon {
-    width: 37px;
-    height: 37px;
-    font-size: 17px;
-  }
-
-  .event-card h3 {
-    font-size: 12px;
-  }
-
-  .event-card p {
-    font-size: 9px;
-  }
-
-  .rules-panel {
-    padding: 23px;
-  }
-
-  .rules-art {
-    font-size: 45px;
-  }
-
-  .rules-panel p {
-    font-size: 11px;
-  }
-
-  .countdown {
-    gap: 7px;
-  }
-
-  .time {
-    min-width: 0;
-    flex: 1;
-    padding: 14px 5px;
-  }
-
-  .time strong {
-    font-size: 23px;
-  }
-
-  .time span {
-    font-size: 8px;
-  }
-
-  .social-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .social {
-    padding: 17px 8px;
-  }
-
-  .social-icon {
-    font-size: 24px;
-  }
-}
-
-@media(max-height: 650px) {
-  .page {
-    padding-top: 10px;
-    padding-bottom: 10px;
-  }
-
-  .label {
-    margin-bottom: 10px;
-  }
-
-  .section-heading {
-    margin-bottom: 17px;
-  }
-
-  .card {
-    padding: 13px;
-  }
-
-  .card-icon {
-    margin-bottom: 8px;
-  }
-
-  .about-art {
-    height: 220px;
-  }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff5f8">
+  <meta name="description" content="Cherryelle: una comunidad para conocer personas, compartir intereses y disfrutar momentos especiales.">
+  <title>Cherryelle — Una comunidad para vos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #ed91ad;
+      --pink-dark: #d96f94;
+      --pink-light: #ffe5ed;
+      --pink-soft: #fff2f6;
+      --white: #ffffff;
+      --text: #503541;
+      --muted: #9b7e89;
+      --border: #f5dce5;
+      --shadow: 0 15px 45px rgba(190, 110, 140, .12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: "DM Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 15%, #ffe5ed 0, transparent 30%),
+        radial-gradient(circle at 90% 85%, #ffeaf1 0, transparent 28%),
+        #fffafd;
+    }
+
+    button, a {
+      font: inherit;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+    }
+
+    .background-decoration {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(237, 145, 173, .09);
+      filter: blur(2px);
+    }
+
+    .bubble.one {
+      width: 260px;
+      height: 260px;
+      top: -100px;
+      right: -80px;
+    }
+
+    .bubble.two {
+      width: 180px;
+      height: 180px;
+      bottom: -70px;
+      left: -50px;
+    }
+
+    .bubble.three {
+      width: 90px;
+      height: 90px;
+      top: 48%;
+      right: 8%;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+
+    header {
+      height: 78px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      border-bottom: 1px solid rgba(245, 220, 229, .8);
+      background: rgba(255, 250, 253, .78);
+      backdrop-filter: blur(18px);
+      position: relative;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #f8b6ca, #e77d9f);
+      color: white;
+      font-size: 22px;
+      box-shadow: 0 6px 15px rgba(217, 111, 148, .22);
+    }
+
+    .brand-name {
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -.5px;
+    }
+
+    .brand-name span {
+      color: var(--pink-dark);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-btn {
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: var(--pink-dark);
+      background: var(--pink-soft);
+    }
+
+    .header-join {
+      background: var(--pink-dark);
+      color: white;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 7px 18px rgba(217, 111, 148, .2);
+      transition: .25s;
+    }
+
+    .header-join:hover,
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(217, 111, 148, .3);
+    }
+
+    .mobile-menu {
+      display: none;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      font-size: 20px;
+    }
+
+    /* MAIN */
+
+    main {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      padding: 25px 7% 20px;
+    }
+
+    .page {
+      position: absolute;
+      inset: 25px 7% 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity .3s ease, transform .3s ease, visibility .3s;
+      pointer-events: none;
+    }
+
+    .page.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--pink-dark);
+      background: var(--pink-soft);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.12;
+      margin: 15px 0;
+      letter-spacing: -1px;
+    }
+
+    .section-title span {
+      color: var(--pink-dark);
+    }
+
+    .description {
+      max-width: 570px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      background: linear-gradient(135deg, #ef9bb6, #d96f94);
+      color: white;
+      padding: 14px 21px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(217, 111, 148, .2);
+      transition: .25s;
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      color: var(--pink-dark);
+      border: 1px solid var(--border);
+      padding: 13px 19px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: .25s;
+    }
+
+    .secondary-btn:hover {
+      background: var(--pink-soft);
+      transform: translateY(-2px);
+    }
+
+    /* HOME */
+
+    .home-layout {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 45px;
+      max-width: 1050px;
+      width: 100%;
+      margin: auto;
+    }
+
+    .home-copy .section-title {
+      font-size: clamp(42px, 6vw, 72px);
+    }
+
+    .home-copy .description {
+      max-width: 500px;
+    }
+
+    .home-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 27px;
+    }
+
+    .hero-card {
+      position: relative;
+      background: linear-gradient(145deg, #ffe8ef, #fff7fa);
+      border: 1px solid #f7d8e2;
+      border-radius: 30px;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card::before,
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(217, 111, 148, .17);
+    }
+
+    .hero-card::before {
+      width: 280px;
+      height: 280px;
+    }
+
+    .hero-card::after {
+      width: 220px;
+      height: 220px;
+    }
+
+    .hero-cherry {
+      position: relative;
+      z-index: 1;
+      font-size: 115px;
+      filter: drop-shadow(0 15px 12px rgba(160, 70, 100, .12));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .floating-label {
+      position: absolute;
+      background: rgba(255,255,255,.9);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--pink-dark);
+    }
+
+    .floating-label.top {
+      top: 35px;
+      right: 25px;
+    }
+
+    .floating-label.bottom {
+      bottom: 35px;
+      left: 25px;
+    }
+
+    .home-note {
+      margin-top: 23px;
+      color: #b28d9b;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* CARDS */
+
+    .content-wrap {
+      width: 100%;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 27px;
+    }
+
+    .info-card {
+      background: rgba(255,255,255,.85);
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 21px;
+      box-shadow: 0 8px 25px rgba(190, 110, 140, .06);
+      transition: .25s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: #efb6c9;
+    }
+
+    .card-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--pink-soft);
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .info-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .info-card p {
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* INFO */
+
+    .info-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .detail-box {
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.85);
+    }
+
+    .detail-row {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid #f8eaf0;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-icon {
+      font-size: 18px;
+    }
+
+    .detail-row strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .detail-row p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* EVENTS */
+
+    .event-banner {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 23px;
+      background: linear-gradient(120deg, #fff0f5, #fff9fb);
+      border: 1px solid var(--border);
+      border-radius: 21px;
+      margin-top: 25px;
+    }
+
+    .event-banner .big-icon {
+      font-size: 40px;
+      flex-shrink: 0;
+    }
+
+    .event-banner h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 21px;
+      margin-bottom: 6px;
+    }
+
+    .event-banner p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    /* RULES */
+
+    .rules-notice {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 25px;
+      margin-top: 23px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .rules-notice .big-icon {
+      font-size: 35px;
+      flex-shrink: 0;
+    }
+
+    .rules-notice h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 21px;
+      margin-bottom: 7px;
+    }
+
+    .rules-notice p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* JOIN */
+
+    .join-box {
+      max-width: 650px;
+      margin: auto;
+      text-align: center;
+      padding: 38px 30px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #fff0f5, #ffffff);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .join-box .big-cherry {
+      font-size: 55px;
+      margin-bottom: 12px;
+    }
+
+    .join-box .section-title {
+      font-size: clamp(34px, 5vw, 48px);
+    }
+
+    .join-box .description {
+      margin: auto;
+    }
+
+    .join-box .primary-btn {
+      margin-top: 25px;
+    }
+
+    /* SOCIALS */
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+      margin-top: 28px;
+    }
+
+    .social-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 23px 10px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      transition: .25s;
+    }
+
+    .social-card:hover {
+      transform: translateY(-4px);
+      background: var(--pink-soft);
+      box-shadow: var(--shadow);
+    }
+
+    .social-card .social-icon {
+      font-size: 27px;
+    }
+
+    .social-card strong {
+      font-size: 12px;
+    }
+
+    .social-card small {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+
+    footer {
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      border-top: 1px solid rgba(245, 220, 229, .8);
+      color: #b28d9b;
+      font-size: 10px;
+      background: rgba(255, 250, 253, .7);
+    }
+
+    footer strong {
+      color: var(--pink-dark);
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-13px) rotate(3deg); }
+    }
+
+    /* MOBILE NAV */
+
+    .mobile-panel {
+      display: none;
+      position: absolute;
+      top: 68px;
+      right: 5%;
+      width: min(270px, 90vw);
+      padding: 12px;
+      background: rgba(255,255,255,.98);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      z-index: 30;
+    }
+
+    .mobile-panel.open {
+      display: grid;
+      gap: 5px;
+      animation: menuIn .2s ease;
+    }
+
+    .mobile-panel button {
+      text-align: left;
+      padding: 12px;
+      border-radius: 10px;
+      color: var(--text);
+      background: transparent;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .mobile-panel button:hover {
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+    }
+
+    @keyframes menuIn {
+      from { opacity: 0; transform: translateY(-7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 950px) {
+      header {
+        padding: 0 4%;
+      }
+
+      nav {
+        gap: 0;
+      }
+
+      .nav-btn {
+        padding: 9px 8px;
+        font-size: 11px;
+      }
+
+      .header-join {
+        padding: 10px 12px;
+      }
+
+      main {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+
+      .page {
+        left: 5%;
+        right: 5%;
+      }
+    }
+
+    @media (max-width: 700px) {
+      header {
+        height: 68px;
+        padding: 0 5%;
+      }
+
+      nav,
+      .header-join {
+        display: none;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+
+      .brand-name {
+        font-size: 22px;
+      }
+
+      main {
+        padding: 18px 5% 12px;
+      }
+
+      .page {
+        inset: 18px 5% 12px;
+      }
+
+      .home-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .home-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .home-copy .section-title {
+        font-size: clamp(39px, 11vw, 56px);
+      }
+
+      .home-copy .description {
+        font-size: 12px;
+      }
+
+      .home-actions {
+        justify-content: center;
+        margin-top: 19px;
+      }
+
+      .hero-card {
+        min-height: 170px;
+        border-radius: 22px;
+      }
+
+      .hero-cherry {
+        font-size: 75px;
+      }
+
+      .hero-card::before {
+        width: 160px;
+        height: 160px;
+      }
+
+      .hero-card::after {
+        width: 125px;
+        height: 125px;
+      }
+
+      .floating-label.top {
+        top: 12px;
+        right: 12px;
+      }
+
+      .floating-label.bottom {
+        bottom: 12px;
+        left: 12px;
+      }
+
+      .floating-label {
+        font-size: 9px;
+        padding: 8px 10px;
+      }
+
+      .home-note {
+        margin-top: 10px;
+        font-size: 10px;
+      }
+
+      .section-title {
+        font-size: 36px;
+      }
+
+      .description {
+        font-size: 12px;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+        margin-top: 17px;
+      }
+
+      .info-card {
+        padding: 13px;
+        border-radius: 15px;
+      }
+
+      .card-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+        margin-bottom: 9px;
+      }
+
+      .info-card h3 {
+        font-size: 16px;
+      }
+
+      .info-card p {
+        font-size: 10px;
+      }
+
+      .info-layout {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .detail-box {
+        padding: 12px 16px;
+      }
+
+      .detail-row {
+        padding: 8px 0;
+      }
+
+      .detail-row strong {
+        font-size: 11px;
+      }
+
+      .detail-row p {
+        font-size: 10px;
+      }
+
+      .event-banner {
+        padding: 15px;
+        gap: 12px;
+        margin-top: 15px;
+      }
+
+      .event-banner .big-icon {
+        font-size: 30px;
+      }
+
+      .event-banner h3 {
+        font-size: 17px;
+      }
+
+      .event-banner p {
+        font-size: 10px;
+      }
+
+      .rules-notice {
+        padding: 17px;
+        gap: 12px;
+        margin-top: 15px;
+      }
+
+      .rules-notice .big-icon {
+        font-size: 28px;
+      }
+
+      .rules-notice h3 {
+        font-size: 17px;
+      }
+
+      .rules-notice p {
+        font-size: 10px;
+      }
+
+      .join-box {
+        padding: 27px 17px;
+      }
+
+      .join-box .big-cherry {
+        font-size: 42px;
+      }
+
+      .join-box .section-title {
+        font-size: 36px;
+      }
+
+      .social-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .social-card {
+        padding: 14px 8px;
+        gap: 6px;
+      }
+
+      .social-card .social-icon {
+        font-size: 22px;
+      }
+
+      footer {
+        height: 42px;
+        padding: 0 5%;
+        font-size: 9px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .home-copy .section-title {
+        font-size: 37px;
+      }
+
+      .hero-card {
+        min-height: 145px;
+      }
+
+      .primary-btn,
+      .secondary-btn {
+        padding: 12px 14px;
+        font-size: 11px;
+      }
+
+      .cards {
+        gap: 7px;
+      }
+
+      .info-card {
+        padding: 10px;
+      }
+    }
+
+    @media (max-height: 650px) and (min-width: 701px) {
+      .hero-card {
+        min-height: 240px;
+      }
+
+      .section-title {
+        font-size: 38px;
+      }
+
+      .cards {
+        margin-top: 14px;
+      }
+
+      .info-card {
+        padding: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <div class="background-decoration">
+    <div class="bubble one"></div>
+    <div class="bubble two"></div>
+    <div class="bubble three"></div>
+  </div>
 
-<div class="app">
+  <div class="app">
 
-<header>
-  <a class="logo" href="#" onclick="showPage('inicio');return false;">Cherry<span>elle</span> ♡</a>
-
-  <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
-
-  <nav class="nav" id="nav">
-    <button class="active" data-page="inicio">Inicio</button>
-    <button data-page="nosotros">Nosotros</button>
-    <button data-page="comunidad">Comunidad</button>
-    <button data-page="eventos">Eventos</button>
-    <button data-page="normas">Normativas</button>
-    <button data-page="redes">Redes</button>
-    <button class="join" onclick="joinDiscord()">Unirse a Cherryelle ↗</button>
-  </nav>
-</header>
-
-<main>
-
-<!-- INICIO -->
-<section class="page active" id="inicio">
-  <div class="content home-layout">
-    <div class="home-text">
-      <span class="label">✦ UNA NUEVA COMUNIDAD TE ESPERA</span>
-
-      <h1>Welcome to<br><span>Cherryelle.</span></h1>
-
-      <p class="description">
-        Un lugar para conocer personas, crear nuevas amistades,
-        compartir intereses y disfrutar de experiencias únicas.
-        Tu próxima comunidad comienza aquí.
-      </p>
-
-      <div class="home-buttons">
-        <a class="primary" href="https://discord.gg/3XCm5D4D5" target="_blank" rel="noopener noreferrer">
-          Unirse a Cherryelle ↗
-        </a>
-        <button class="secondary" onclick="showPage('nosotros')">
-          Conocé nuestra historia
-        </button>
+    <header>
+      <div class="brand" onclick="showPage('inicio')">
+        <div class="brand-icon">🍒</div>
+        <div class="brand-name">Cherry<span>elle</span></div>
       </div>
 
-      <div class="home-date">
-        <span class="status-dot"></span>
-        Apertura oficial · 1 de enero de 2027
-      </div>
-    </div>
+      <nav id="desktopNav">
+        <button class="nav-btn active" data-page="inicio">Inicio</button>
+        <button class="nav-btn" data-page="sobre">Sobre</button>
+        <button class="nav-btn" data-page="informacion">Información</button>
+        <button class="nav-btn" data-page="eventos">Eventos</button>
+        <button class="nav-btn" data-page="normas">Normas</button>
+        <button class="nav-btn" data-page="unirse">Unirse</button>
+        <button class="nav-btn" data-page="contacto">Contacto</button>
+      </nav>
 
-    <div class="home-art">
-      <div class="cherry-circle">🍒</div>
-    </div>
-  </div>
-</section>
-
-<!-- NOSOTROS -->
-<section class="page" id="nosotros">
-  <div class="content about-grid">
-    <div class="about-art">🍒</div>
-
-    <div class="about-copy">
-      <span class="label">NUESTRA HISTORIA</span>
-      <h2>Un proyecto creado para conectar.</h2>
-
-      <p>
-        Cherryelle nació como un proyecto creado para construir
-        una comunidad propia, donde las personas puedan conocer
-        gente nueva, conversar, compartir intereses y disfrutar
-        de diferentes actividades.
-      </p>
-
-      <p>
-        El proyecto comenzó con la idea de crear un espacio que
-        pudiera crecer poco a poco junto con sus miembros,
-        manteniendo una comunidad agradable, activa y organizada.
-      </p>
-
-      <p>
-        Actualmente Cherryelle se encuentra en preparación y
-        estamos trabajando en los últimos detalles antes de
-        su apertura oficial, prevista para el 1 de enero de 2027.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- COMUNIDAD -->
-<section class="page" id="comunidad">
-  <div class="content">
-    <div class="section-heading">
-      <span class="label">NUESTRA COMUNIDAD</span>
-      <h2>Un espacio para compartir.</h2>
-      <p class="description">
-        Queremos que puedas participar, conocer nuevas personas
-        y disfrutar de diferentes experiencias.
-      </p>
-    </div>
-
-    <div class="cards">
-      <article class="card">
-        <div class="card-icon">💬</div>
-        <h3>Convivencia</h3>
-        <p>Conversá e interactuá con otros miembros.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">🤝</div>
-        <h3>Amistades</h3>
-        <p>Conocé personas nuevas y compartí intereses.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">🎮</div>
-        <h3>Gaming</h3>
-        <p>Compartí tu pasión por los videojuegos.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">🎬</div>
-        <h3>Películas</h3>
-        <p>Disfrutá del cine y compartí recomendaciones.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">🎵</div>
-        <h3>Música</h3>
-        <p>Descubrí canciones y compartí tus gustos.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">✨</div>
-        <h3>Experiencias</h3>
-        <p>Participá en distintas propuestas comunitarias.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- EVENTOS -->
-<section class="page" id="eventos">
-  <div class="content">
-    <div class="section-heading">
-      <span class="label">ACTIVIDADES Y EVENTOS</span>
-      <h2>Momentos para compartir.</h2>
-      <p class="description">
-        Cherryelle tiene pensado realizar diferentes actividades
-        para mantener activa la comunidad.
-      </p>
-    </div>
-
-    <div class="events-grid">
-      <article class="event-card">
-        <div class="event-icon">🎉</div>
-        <div>
-          <h3>Eventos comunitarios</h3>
-          <p>Actividades especiales para compartir momentos.</p>
-        </div>
-      </article>
-
-      <article class="event-card">
-        <div class="event-icon">🎮</div>
-        <div>
-          <h3>Juegos y dinámicas</h3>
-          <p>Desafíos y propuestas para participar.</p>
-        </div>
-      </article>
-
-      <article class="event-card">
-        <div class="event-icon">🍿</div>
-        <div>
-          <h3>Películas</h3>
-          <p>Espacios para disfrutar del cine y conversar.</p>
-        </div>
-      </article>
-
-      <article class="event-card">
-        <div class="event-icon">💗</div>
-        <div>
-          <h3>Actividades sociales</h3>
-          <p>Recomendaciones e iniciativas para conectar.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- NORMATIVAS -->
-<section class="page" id="normas">
-  <div class="content">
-    <div class="rules-panel">
-      <div>
-        <span class="label">CONVIVENCIA Y RESPETO</span>
-        <h2>Una comunidad organizada.</h2>
-
-        <p>
-          Cherryelle cuenta con un reglamento establecido para
-          mantener un ambiente agradable, seguro y organizado.
-          Todos los miembros deben conocer y respetar las normas
-          del servidor para contribuir a una buena convivencia.
-        </p>
-
-        <p style="margin-top:15px">
-          El reglamento completo se encuentra disponible
-          dentro del servidor de Discord.
-        </p>
-
-        <a class="primary" style="margin-top:22px"
-           href="https://discord.gg/3XCm5D4D5"
-           target="_blank" rel="noopener noreferrer">
-          Visitar Cherryelle ↗
-        </a>
-      </div>
-
-      <div class="rules-art">📖</div>
-    </div>
-  </div>
-</section>
-
-<!-- REDES -->
-<section class="page" id="redes">
-  <div class="content">
-    <div class="section-heading">
-      <span class="label">ENCONTRANOS</span>
-      <h2>Seguinos en nuestras redes.</h2>
-      <p class="description">
-        Descubrí nuestras plataformas oficiales y mantenete
-        conectado con Cherryelle.
-      </p>
-    </div>
-
-    <div class="social-grid">
-      <a class="social" href="https://www.tiktok.com/@cherryellesocial?_r=1&_t=ZS-9BsQ4uqbzf7" target="_blank" rel="noopener noreferrer">
-        <div class="social-icon">♪</div>
-        <h3>TikTok</h3>
-        <p>@cherryellesocial</p>
+      <a class="header-join" href="https://discord.gg/3XCm5D4D5" target="_blank" rel="noopener noreferrer">
+        Entrar al Discord ↗
       </a>
 
-      <a class="social" href="https://youtube.com/@girlhooddiary-s5b?si=szYrsDAUiOpkZIqO" target="_blank" rel="noopener noreferrer">
-        <div class="social-icon">▶</div>
-        <h3>YouTube</h3>
-        <p>Girlhood Diary</p>
-      </a>
+      <button class="mobile-menu" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        ☰
+      </button>
 
-      <a class="social" href="https://x.com/cherryelle_28?s=11" target="_blank" rel="noopener noreferrer">
-        <div class="social-icon">𝕏</div>
-        <h3>X</h3>
-        <p>@cherryelle_28</p>
-      </a>
+      <div class="mobile-panel" id="mobilePanel">
+        <button data-page="inicio">🏠 Inicio</button>
+        <button data-page="sobre">💗 Sobre Cherryelle</button>
+        <button data-page="informacion">✦ Información</button>
+        <button data-page="eventos">🎀 Eventos y actividades</button>
+        <button data-page="normas">📖 Normas</button>
+        <button data-page="unirse">💌 Cómo unirse</button>
+        <button data-page="contacto">🌸 Contacto</button>
+      </div>
+    </header>
 
-      <a class="social" href="https://discord.gg/3XCm5D4D5" target="_blank" rel="noopener noreferrer">
-        <div class="social-icon">💬</div>
-        <h3>Discord</h3>
-        <p>Cherryelle Community</p>
-      </a>
-    </div>
+    <main>
+
+      <!-- INICIO -->
+      <section class="page active" id="inicio">
+        <div class="home-layout">
+          <div class="home-copy">
+            <div class="eyebrow">🍒 Un lugar para compartir</div>
+
+            <h1 class="section-title">
+              Bienvenid@ a<br>
+              <span>Cherryelle.</span>
+            </h1>
+
+            <p class="description">
+              Un espacio para conocer personas, hacer nuevas amistades,
+              conversar y compartir momentos especiales. Una comunidad
+              que crece con cada persona que forma parte de ella.
+            </p>
+
+            <div class="home-actions">
+              <a class="primary-btn" href="https://discord.gg/3XCm5D4D5" target="_blank" rel="noopener noreferrer">
+                Unirme a Cherryelle ↗
+              </a>
+              <button class="secondary-btn" onclick="showPage('sobre')">
+                Conocé más
+              </button>
+            </div>
+
+            <p class="home-note">Un pequeño lugar para crear grandes recuerdos. ♡</p>
+          </div>
+
+          <div class="hero-card">
+            <div class="floating-label top">♡ Comunidad</div>
+            <div class="hero-cherry">🍒</div>
+            <div class="floating-label bottom">Un lugar especial</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOBRE -->
+      <section class="page" id="sobre">
+        <div class="content-wrap">
+          <div class="eyebrow">♡ Nuestra esencia</div>
+          <h2 class="section-title">¿Qué es <span>Cherryelle?</span></h2>
+          <p class="description">
+            Cherryelle nació como un proyecto para crear una comunidad
+            propia, donde las personas puedan conocerse, conversar,
+            compartir sus intereses y disfrutar de distintas actividades.
+          </p>
+
+          <div class="cards">
+            <article class="info-card">
+              <div class="card-icon">💗</div>
+              <h3>Amistades</h3>
+              <p>Un espacio para conocer gente nueva y crear conexiones.</p>
+            </article>
+
+            <article class="info-card">
+              <div class="card-icon">💬</div>
+              <h3>Conversaciones</h3>
+              <p>Compartí ideas, experiencias e intereses con la comunidad.</p>
+            </article>
+
+            <article class="info-card">
+              <div class="card-icon">🌷</div>
+              <h3>Convivencia</h3>
+              <p>Un ambiente agradable donde cada miembro pueda participar.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- INFORMACIÓN -->
+      <section class="page" id="informacion">
+        <div class="content-wrap">
+          <div class="eyebrow">✦ Conocé nuestra comunidad</div>
+          <h2 class="section-title">Información del <span>servidor</span></h2>
+          <p class="description">
+            Todo lo que necesitás saber sobre Cherryelle y lo que buscamos construir.
+          </p>
+
+          <div class="info-layout">
+            <div class="detail-box">
+              <div class="detail-row">
+                <div class="detail-icon">🍒</div>
+                <div>
+                  <strong>Nombre</strong>
+                  <p>Cherryelle</p>
+                </div>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-icon">💬</div>
+                <div>
+                  <strong>Plataforma</strong>
+                  <p>Discord</p>
+                </div>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-icon">🎀</div>
+                <div>
+                  <strong>Temática</strong>
+                  <p>Comunidad, convivencia y entretenimiento.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-box">
+              <div class="detail-row">
+                <div class="detail-icon">🌸</div>
+                <div>
+                  <strong>Objetivo</strong>
+                  <p>Conectar personas y construir una comunidad agradable.</p>
+                </div>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-icon">✨</div>
+                <div>
+                  <strong>Actividades</strong>
+                  <p>Eventos, dinámicas, juegos y momentos compartidos.</p>
+                </div>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-icon">📅</div>
+                <div>
+                  <strong>Apertura oficial</strong>
+                  <p>1 de enero de 2027.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EVENTOS -->
+      <section class="page" id="eventos">
+        <div class="content-wrap">
+          <div class="eyebrow">🎀 Momentos para compartir</div>
+          <h2 class="section-title">Eventos y <span>actividades</span></h2>
+          <p class="description">
+            En Cherryelle buscamos que siempre haya oportunidades para
+            interactuar, divertirse y compartir buenos momentos.
+          </p>
+
+          <div class="cards">
+            <article class="info-card">
+              <div class="card-icon">🎮</div>
+              <h3>Juegos</h3>
+              <p>Dinámicas y actividades para disfrutar en grupo.</p>
+            </article>
+
+            <article class="info-card">
+              <div class="card-icon">🎬</div>
+              <h3>Películas</h3>
+              <p>Momentos para compartir y disfrutar contenido juntos.</p>
+            </article>
+
+            <article class="info-card">
+              <div class="card-icon">🎵</div>
+              <h3>Música</h3>
+              <p>Compartir canciones, gustos y recomendaciones.</p>
+            </article>
+
+            <article class="info-card">
+              <div class="card-icon">💬</div>
+              <h3>Dinámicas</h3>
+              <p>Actividades para conocernos y participar.</p>
+            </article>
+
+            <article class="info-card">
+              <div class="card-icon">🌷</div>
+              <h3>Recomendaciones</h3>
+              <p>Compartí tus gustos, descubrimientos e intereses.</p>
+            </article>
+
+            <article class="info-card">
+              <div class="card-icon">🎉</div>
+              <h3>Eventos especiales</h3>
+              <p>Actividades especiales para toda la comunidad.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- NORMAS -->
+      <section class="page" id="normas">
+        <div class="content-wrap">
+          <div class="eyebrow">📖 Convivencia</div>
+          <h2 class="section-title">Nuestras <span>normas</span></h2>
+          <p class="description">
+            Para mantener un ambiente agradable y organizado, Cherryelle
+            cuenta con un reglamento interno que todos los miembros deben respetar.
+          </p>
+
+          <div class="rules-notice">
+            <div class="big-icon">📚</div>
+            <div>
+              <h3>Reglamento de Cherryelle</h3>
+              <p>
+                Al ingresar al servidor, es importante leer y respetar
+                las normas establecidas. Estas ayudan a mantener una
+                buena convivencia entre todos los miembros.
+              </p>
+            </div>
+          </div>
+
+          <div class="event-banner">
+            <div class="big-icon">🤍</div>
+            <div>
+              <h3>Una comunidad se construye entre todos</h3>
+              <p>Tu respeto y participación ayudan a que Cherryelle sea un mejor lugar.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- UNIRSE -->
+      <section class="page" id="unirse">
+        <div class="join-box">
+          <div class="big-cherry">🍒</div>
+          <div class="eyebrow">♡ Tu lugar te espera</div>
+
+          <h2 class="section-title">
+            ¿Te gustaría formar parte de <span>Cherryelle?</span>
+          </h2>
+
+          <p class="description">
+            Unite a nuestra comunidad de Discord, conocé a sus miembros,
+            descubrí las actividades y formá parte de este proyecto.
+          </p>
+
+          <a class="primary-btn" href="https://discord.gg/3XCm5D4D5" target="_blank" rel="noopener noreferrer">
+            Entrar al servidor ↗
+          </a>
+        </div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section class="page" id="contacto">
+        <div class="content-wrap">
+          <div class="eyebrow">💌 Estamos en redes</div>
+          <h2 class="section-title">Conectá con <span>nosotros</span></h2>
+          <p class="description">
+            Seguinos en nuestras redes oficiales para conocer más sobre
+            Cherryelle y estar al tanto de nuestras novedades.
+          </p>
+
+          <div class="social-grid">
+            <a class="social-card" href="https://www.tiktok.com/@cherryellesocial?_r=1&_t=ZS-9BsQ4uqbzf7" target="_blank" rel="noopener noreferrer">
+              <span class="social-icon">♪</span>
+              <strong>TikTok</strong>
+              <small>@cherryellesocial</small>
+            </a>
+
+            <a class="social-card" href="https://youtube.com/@girlhooddiary-s5b?si=szYrsDAUiOpkZIqO" target="_blank" rel="noopener noreferrer">
+              <span class="social-icon">▶</span>
+              <strong>YouTube</strong>
+              <small>Canal oficial</small>
+            </a>
+
+            <a class="social-card" href="https://x.com/cherryelle_28?s=11" target="_blank" rel="noopener noreferrer">
+              <span class="social-icon">𝕏</span>
+              <strong>X</strong>
+              <small>@cherryelle_28</small>
+            </a>
+
+            <a class="social-card" href="https://discord.gg/3XCm5D4D5" target="_blank" rel="noopener noreferrer">
+              <span class="social-icon">💬</span>
+              <strong>Discord</strong>
+              <small>Comunidad</small>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <span>© 2026 <strong>Cherryelle</strong>. Todos los derechos reservados.</span>
+      <span>Hecho con ♡ para la comunidad.</span>
+    </footer>
+
   </div>
-</section>
 
-<!-- APERTURA -->
-<section class="page" id="apertura">
-  <div class="content launch-panel">
-    <span class="label">PRÓXIMAMENTE</span>
-    <h2>Nos vemos muy pronto. 🍒</h2>
-    <p class="description">
-      La apertura oficial de Cherryelle está cada vez más cerca.
-    </p>
+  <script>
+    const pages = document.querySelectorAll(".page");
+    const navButtons = document.querySelectorAll("[data-page]");
+    const menuToggle = document.getElementById("menuToggle");
+    const mobilePanel = document.getElementById("mobilePanel");
 
-    <div class="countdown" id="countdown">
-      <div class="time">
-        <strong id="days">00</strong>
-        <span>DÍAS</span>
-      </div>
+    function showPage(pageId) {
+      const target = document.getElementById(pageId);
 
-      <div class="time">
-        <strong id="hours">00</strong>
-        <span>HORAS</span>
-      </div>
+      if (!target) return;
 
-      <div class="time">
-        <strong id="minutes">00</strong>
-        <span>MINUTOS</span>
-      </div>
+      pages.forEach(page => {
+        page.classList.toggle("active", page.id === pageId);
+      });
 
-      <div class="time">
-        <strong id="seconds">00</strong>
-        <span>SEGUNDOS</span>
-      </div>
-    </div>
+      document.querySelectorAll("#desktopNav .nav-btn").forEach(button => {
+        button.classList.toggle("active", button.dataset.page === pageId);
+      });
 
-    <a class="primary" href="https://discord.gg/3XCm5D4D5" target="_blank" rel="noopener noreferrer">
-      Unirse a Cherryelle ↗
-    </a>
-  </div>
-</section>
+      mobilePanel.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
 
-</main>
+    navButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        showPage(button.dataset.page);
+      });
+    });
 
-<footer>
-  © 2026 Cherryelle Community · Todos los derechos reservados.
-</footer>
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobilePanel.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
 
-</div>
+    document.addEventListener("click", event => {
+      if (
+        !mobilePanel.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        mobilePanel.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
 
-<script>
-const nav = document.getElementById('nav');
-const mobileMenu = document.getElementById('mobileMenu');
-const pages = document.querySelectorAll('.page');
-const navButtons = document.querySelectorAll('[data-page]');
-
-function showPage(pageId) {
-  const target = document.getElementById(pageId);
-
-  if (!target || !target.classList.contains('page')) return;
-
-  pages.forEach(page => page.classList.remove('active'));
-  target.classList.add('active');
-
-  navButtons.forEach(button => {
-    button.classList.toggle('active', button.dataset.page === pageId);
-  });
-
-  nav.classList.remove('open');
-  mobileMenu.textContent = '☰';
-
-  history.replaceState(null, '', '#' + pageId);
-}
-
-navButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    showPage(button.dataset.page);
-  });
-});
-
-mobileMenu.addEventListener('click', () => {
-  nav.classList.toggle('open');
-  mobileMenu.textContent = nav.classList.contains('open') ? '✕' : '☰';
-});
-
-function joinDiscord() {
-  window.open('https://discord.gg/3XCm5D4D5', '_blank', 'noopener,noreferrer');
-}
-
-// Navegación mediante hash.
-const initialPage = location.hash.replace('#', '');
-if (initialPage && document.getElementById(initialPage)?.classList.contains('page')) {
-  showPage(initialPage);
-}
-
-// Cuenta regresiva.
-const launchDate = new Date(2027, 0, 1, 0, 0, 0);
-
-function updateCountdown() {
-  const difference = launchDate.getTime() - Date.now();
-
-  if (difference <= 0) {
-    document.getElementById('countdown').innerHTML =
-      '<h2>¡Cherryelle ya está aquí! 🍒</h2>';
-    return;
-  }
-
-  const days = Math.floor(difference / 86400000);
-  const hours = Math.floor((difference % 86400000) / 3600000);
-  const minutes = Math.floor((difference % 3600000) / 60000);
-  const seconds = Math.floor((difference % 60000) / 1000);
-
-  document.getElementById('days').textContent = days;
-  document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-  document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-  document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
-}
-
-updateCountdown();
-setInterval(updateCountdown, 1000);
-</script>
-
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        mobilePanel.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  </script>
 </body>
 </html>
